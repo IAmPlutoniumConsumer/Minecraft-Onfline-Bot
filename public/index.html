@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101510">
+  <title>Whisper Bot Control</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">MINEFLAYER · LOCAL CONTROL</div>
+      <h1>Whisper Bot</h1>
+      <p class="muted">The bot only responds to private whispers. Public chat is ignored unless you send a message manually here.</p>
+    </header>
+
+    <section class="card connection">
+      <div class="section-title"><h2>Connection</h2><span id="status" class="badge">Stopped</span></div>
+      <form id="connect-form">
+        <div class="grid">
+          <label>Server address<input name="host" required placeholder="localhost or server address" maxlength="253"></label>
+          <label>Port<input name="port" type="number" min="1" max="65535" value="25565" required></label>
+          <label>Bot username<input name="username" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]+" placeholder="FriendlyBot"></label>
+          <label>Java version <span class="optional">(optional; auto-detect)</span><input name="version" placeholder="e.g. 1.21.4"></label>
+        </div>
+        <div class="actions"><button id="connect" class="primary" type="submit">Connect</button><button id="disconnect" class="danger" type="button" disabled>Disconnect</button></div>
+      </form>
+      <p id="connection-error" class="error" role="alert"></p>
+    </section>
+
+    <section class="card">
+      <div class="section-title"><h2>Manual control</h2><span class="optional">Sends a public in-game message</span></div>
+      <form id="message-form" class="message-form">
+        <input id="message" maxlength="180" placeholder="Type a message to send as the bot…" autocomplete="off">
+        <button id="send" class="primary" type="submit" disabled>Send</button>
+      </form>
+    </section>
+
+    <section class="card log-card">
+      <div class="section-title"><h2>Activity</h2><button id="clear" class="quiet" type="button">Clear view</button></div>
+      <div id="logs" class="logs" aria-live="polite"></div>
+    </section>
+    <footer>Offline-mode accounts are not authenticated by Mojang/Microsoft. Use only on servers where you have permission to connect.</footer>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
